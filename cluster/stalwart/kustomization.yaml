@@ -7,16 +7,22 @@ kind: Kustomization
 namespace: stalwart
 resources:
   - deployments/stalwart.yaml
+  - deployments/postgres.yaml
   - dnsrecord.yaml
   - http-routes/public.yaml
   - http-routes/tailscale.yaml
   - kustomization.flux.yaml
   - namespace.yaml
-  - persistent-volume-claims/data.yaml
-  - persistent-volumes/stalwart-data.yaml
+  - persistent-volume-claims/postgres-data.yaml
+  - persistent-volumes/stalwart-postgres-data.yaml
   - service-accounts/default.yaml
   - services/stalwart.yaml
   - services/stalwart-http.yaml
+  - services/postgres.yaml
   - tcp-routes/imaps.yaml
   - tcp-routes/smtp.yaml
   - tcp-routes/submissions.yaml
+secretGenerator:
+  - envs:
+      - _generated/secrets/postgres.env
+    name: postgres-env
