@@ -20,7 +20,7 @@ spec:
         - envFrom:
             - secretRef:
                 name: postgres-env
-          image: docker.io/library/postgres:19.0
+          image: docker.io/library/postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
           name: postgres
           ports:
             - containerPort: 5432
