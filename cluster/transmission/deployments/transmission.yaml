@@ -19,7 +19,7 @@ spec:
         apps.zarantonello.dev/namespace: transmission
     spec:
       containers:
-        - image: git.zarantonello.dev/infra/transmission:4.1.4@sha256:c3892edac49f0c36336585011b579ae7872773582ff52de78b33166d86c5393f
+        - image: git.zarantonello.dev/infra/transmission:4.1.4@sha256:a7f1c1e0f58732801b8ed662387335b4b535cad62bcff41bb2ca083c0fcab403
           name: transmission
           ports:
             - containerPort: 9091
