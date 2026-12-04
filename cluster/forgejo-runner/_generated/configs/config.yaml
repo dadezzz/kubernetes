@@ -2,6 +2,7 @@ cache:
   dir: /data/cache
 
 container:
+  options: --tmpfs=/var/tmp --tmpfs=/tmp
   privileged: true
   valid_volumes:
     - forgejo-runner-cache-*
