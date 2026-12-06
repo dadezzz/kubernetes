@@ -90,6 +90,7 @@ spec:
           name: runner-config
         - emptyDir: {}
           name: runner-tmp
+        # TODO: these should be made PVCs by sharing a common part with kustomize.
         - hostPath:
             path: /var/mnt/data-0/forgejo-runner-data
           name: runner-data
@@ -98,9 +99,7 @@ spec:
           name: docker-data
         - emptyDir: {}
           name: docker-tmp
-        # Not an emptyDir since it needs to be shared with the cleanup cron job.
-        - hostPath:
-            path: /var/mnt/data-0/forgejo-runner-docker-run
+        - emptyDir: {}
           name: docker-var-run
         - configMap:
             name: docker-config
