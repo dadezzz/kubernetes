@@ -1,0 +1,29 @@
+concurrency:
+  cancel-in-progress: true
+  group: ${{ forge.workflow }}
+
+jobs:
+  clean-docker:
+    container:
+      image: docker.io/library/docker:29.10.1-dind
+    name: Clean Forgejo-runner docker on ${{ matrix.node }}
+    runs-on: ${{ matrix.node }}
+    steps:
+      - name: Prune unused Docker data
+        run: docker system prune --all --force --volumes
+      - name: Prune non-anonymous Docker volumes
+        run: docker volume prune --all --force
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+          - srv-hetz-nbg-0
+          - srv-home
+
+name: clean-forgejo-runner.yaml
+
+"on":
+  schedule:
+    # Every 4 days at 2:00.
+    - cron: 0 2 */4 * *
+  workflow_dispatch: {}

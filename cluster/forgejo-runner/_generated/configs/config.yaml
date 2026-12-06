@@ -2,6 +2,7 @@ cache:
   dir: /data/cache
 
 container:
+  docker_host: automount
   options: --tmpfs=/var/tmp --tmpfs=/tmp
   privileged: true
   valid_volumes:
