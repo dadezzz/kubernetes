@@ -5,7 +5,7 @@ concurrency:
 jobs:
   clean-docker:
     container:
-      image: docker.io/library/docker:29.10.1-dind
+      image: docker.io/library/docker:29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
     name: Clean Forgejo-runner docker on ${{ matrix.node }}
     runs-on: ${{ matrix.node }}
     steps:
