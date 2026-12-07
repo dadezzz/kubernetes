@@ -3,7 +3,7 @@ cache:
 
 container:
   docker_host: automount
-  options: --tmpfs=/var/tmp --tmpfs=/tmp
+  options: --tmpfs=/var/tmp:rw,exec --tmpfs=/tmp:rw,exec
   privileged: true
   valid_volumes:
     - forgejo-runner-cache-*
