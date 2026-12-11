@@ -25,7 +25,7 @@ spec:
             - java
             - -jar
             - fabric.jar
-          image: docker.io/library/eclipse-temurin:27-jre@sha256:bd068e7b279fc6a3069b4a115aa273a7785ef7374e4503fe48955ef5c5e22449
+          image: docker.io/library/eclipse-temurin:27-jre@sha256:e75a6c838b4ae25e225bd1c3d9cec1e705a2f451ab766b14315b93882623267d
           name: minecraft
           ports:
             - containerPort: 25565
