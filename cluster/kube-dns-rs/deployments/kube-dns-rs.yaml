@@ -25,7 +25,7 @@ spec:
                 topologyKey: kubernetes.io/hostname
               weight: 50
       containers:
-        - image: git.zarantonello.dev/projects/kube-dns-rs:v1.10.5@sha256:f4c0016988751d2b2e174a9c61797ef5b6d126928cfd28b893aafe255e89b721
+        - image: git.zarantonello.dev/projects/kube-dns-rs:v1.10.6@sha256:8c3114a95cbf159a459f0d612e23eb6c442b3cea3493a4441fc06ea4b93a5ca8
           name: kube-dns-rs
           ports:
             - containerPort: 1053
