@@ -22,7 +22,7 @@ spec:
                 name: pocketid-env
             - secretRef:
                 name: pocketid-env
-          image: ghcr.io/pocket-id/pocket-id:v2.19.3-distroless@sha256:6a0045a89b80fa6624c091786e7be132a4dde880ca64727a6b019c056b091982
+          image: ghcr.io/pocket-id/pocket-id:v3.1.0
           name: pocketid
           ports:
             - containerPort: 1411
@@ -36,6 +36,10 @@ spec:
           volumeMounts:
             - mountPath: /app/data
               name: data
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /app/cache
+              name: cache
       enableServiceLinks: false
       nodeSelector:
         kubernetes.io/hostname: srv-hetz-nbg-0
@@ -49,3 +53,7 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: data
+        - emptyDir: {}
+          name: cache
+        - emptyDir: {}
+          name: tmp
