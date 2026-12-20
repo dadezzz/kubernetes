@@ -17,10 +17,13 @@ spec:
         apps.zarantonello.dev/namespace: immich
     spec:
       containers:
-        - envFrom:
+        - env:
+            - name: DB_STORAGE_TYPE
+              value: SSD
+          envFrom:
             - secretRef:
                 name: postgres-env
-          image: ghcr.io/tensorchord/vchord-postgres:pg18-v1.1.1@sha256:700ff05ebdc7e4afd4dd8442e0684293046c3833677fec326550000a04cf8a91
+          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3
           name: postgres
           ports:
             - containerPort: 5432
@@ -36,6 +39,8 @@ spec:
               name: data
             - mountPath: /tmp
               name: tmp
+            - mountPath: /etc/postgresql
+              name: config
             - mountPath: /var/run/postgresql
               name: sockets
       enableServiceLinks: false
@@ -54,6 +59,10 @@ spec:
           name: tmp
         - emptyDir: {}
           name: sockets
+        # Mount a writable volume since the image switches config files depending
+        # on the disk type.
+        - emptyDir: {}
+          name: config
         - name: data
           persistentVolumeClaim:
             claimName: postgres-data
