@@ -21,7 +21,7 @@ spec:
         - envFrom:
             - secretRef:
                 name: postgres-env
-          image: docker.io/stalwartlabs/stalwart:v1.3.2-alpine@sha256:da1f6745d026202e26430888ea340fe6323933028dc27916f92f245ce3197180
+          image: docker.io/stalwartlabs/stalwart:v1.4.0-alpine@sha256:ffbb9843eca6f0efdd5305e20eba1a6e842a79d00fd137800feadda1961d5dc6
           name: stalwart
           ports:
             - containerPort: 25
